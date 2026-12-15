@@ -1,0 +1,37 @@
+# Render Blueprint: ONE free web service (Express serves the API and the built React app).
+# Free compute only: no persistent disk, no database, no paid add-ons. The filesystem is ephemeral, so documents are
+# temporary by design (the app says so). Secrets are marked "sync: false": you type them in the Render dashboard,
+# they are never stored in this repository.
+services:
+  - type: web
+    name: ai-document-qa-chatbot
+    runtime: node
+    plan: free
+    branch: main
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - { key: NODE_VERSION, value: "22.23.5" }
+      # --- hosting ---
+      - { key: HOST, value: 0.0.0.0 }
+      - { key: ALLOW_REMOTE_ACCESS, value: "true" }   # public demo; each visitor gets an isolated anonymous session
+      - { key: TRUST_PROXY, value: "1" }              # Render terminates HTTPS in front of the app
+      - { key: DATA_DIR, value: /tmp/docqa-data }     # ephemeral scratch space
+      - { key: SESSION_SECRET, generateValue: true }  # Render creates a random value
+      - { key: SESSION_TTL_HOURS, value: "12" }
+      - { key: MAX_SESSIONS, value: "100" }
+      - { key: MAX_DOCS_PER_SESSION, value: "5" }
+      - { key: MAX_FILE_MB, value: "5" }
+      - { key: RATE_LIMIT_HEAVY_PER_MIN, value: "20" }
+      # --- AI: Cloudflare Workers AI, Free plan only ---
+      - { key: AI_PROVIDER, value: cloudflare }
+      - { key: CHAT_MODEL, value: "@cf/ibm-granite/granite-4.0-h-micro" }
+      - { key: EMBEDDING_MODEL, value: "@cf/baai/bge-small-en-v1.5" }
+      - { key: DAILY_CHAT_LIMIT, value: "400" }
+      - { key: DAILY_EMBED_LIMIT, value: "4000" }
+      - { key: CLOUDFLARE_ACCOUNT_ID, sync: false }   # you enter these two in the Render dashboard
+      - { key: CLOUDFLARE_API_TOKEN, sync: false }
+      # Optional: set to enable the protected connection test (POST /api/health/check) and purge (POST /api/admin/purge)
+      - { key: ADMIN_TOKEN, sync: false }
