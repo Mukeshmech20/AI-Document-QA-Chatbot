@@ -1,0 +1,48 @@
+{
+  "name": "ai-document-qa-chatbot",
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": "^22.22.2"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "app": "npm run build && npm start",
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "eslint .",
+    "test": "npm run test:backend && npm run test:frontend",
+    "test:backend": "node --test \"test/**/*.test.js\"",
+    "test:integration": "node --test \"test/integration/*.test.js\"",
+    "test:frontend": "vitest run --root client",
+    "test:live": "node scripts/live-test.js"
+  },
+  "dependencies": {
+    "@fontsource-variable/fraunces": "^5.3.2",
+    "@fontsource-variable/inter": "^5.3.2",
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "faiss-node": "^0.5.1",
+    "lucide-react": "^1.91.0",
+    "mammoth": "^1.13.1",
+    "multer": "^2.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "unpdf": "^3.0.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@tailwindcss/vite": "^4.3.5",
+    "@testing-library/react": "^16.3.3",
+    "@vitejs/plugin-react": "^6.3.1",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react": "^7.37.5",
+    "globals": "^17.15.0",
+    "jsdom": "^31.0.1",
+    "jszip": "^3.10.2",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}

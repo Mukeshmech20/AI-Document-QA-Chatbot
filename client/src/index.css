@@ -1,0 +1,74 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/fraunces";
+
+/* Palette: charcoal and graphite for the chrome, ivory for reading surfaces, champagne and bronze for the few things that matter. */
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Fraunces Variable", "Iowan Old Style", Georgia, serif;
+
+  --color-ink-950: #131210;
+  --color-ink-900: #1b1a17;
+  --color-ink-800: #252421;
+  --color-ink-700: #33312c;
+  --color-ink-600: #4b483f;
+  --color-ink-500: #6b675c;
+  --color-ink-400: #8f8a7c;
+
+  --color-ivory-50: #fcfaf5;
+  --color-ivory-100: #f7f3ea;
+  --color-ivory-200: #efe9da;
+  --color-ivory-300: #e1d8c3;
+
+  --color-champagne-100: #f4ecd9;
+  --color-champagne-200: #e9dcb9;
+  --color-champagne-300: #dac697;
+  --color-champagne-400: #c6aa72;
+
+  --color-bronze-500: #a37b45;
+  --color-bronze-600: #86602f;
+  --color-bronze-700: #6a4c25;
+
+  --color-clay-500: #a54b3b;
+  --color-clay-100: #f6e4df;
+  --color-sage-600: #55704f;
+  --color-sage-100: #e3ebdd;
+
+  --animate-rise: rise 220ms cubic-bezier(.2, .7, .2, 1) both;
+  --animate-pop: pop 180ms cubic-bezier(.2, .7, .2, 1) both;
+  --animate-fade: fade 160ms ease-out both;
+  --animate-dots: dots 1.2s ease-in-out infinite;
+  @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes dots { 0%, 80%, 100% { opacity: .25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-2px); } }
+}
+
+@layer base {
+  html { font-size: 15px; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-ivory-100 font-sans text-ink-800 antialiased; font-feature-settings: "cv11", "ss01"; overflow-wrap: anywhere; }
+  :focus-visible { outline: 2px solid var(--color-bronze-500); outline-offset: 2px; border-radius: 6px; }
+  ::selection { background: var(--color-champagne-300); color: var(--color-ink-950); }
+  progress { appearance: none; border: 0; height: 4px; border-radius: 999px; overflow: hidden; background: var(--color-ivory-300); }
+  progress::-webkit-progress-bar { background: var(--color-ivory-300); }
+  progress::-webkit-progress-value { background: var(--color-bronze-500); transition: width .3s ease; }
+  progress::-moz-progress-bar { background: var(--color-bronze-500); }
+  * { scrollbar-width: thin; scrollbar-color: var(--color-ivory-300) transparent; }
+}
+
+@layer components {
+  .btn { @apply inline-flex min-h-9 cursor-pointer items-center justify-center gap-2 rounded-lg border border-ivory-300 bg-ivory-50 px-3.5 py-1.5 text-sm font-medium text-ink-800 transition duration-150 select-none hover:border-champagne-400 hover:bg-white active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-ivory-300 disabled:active:scale-100; }
+  .btn-primary { @apply border-ink-900 bg-ink-900 text-ivory-50 hover:border-ink-700 hover:bg-ink-700 disabled:hover:border-ink-900 disabled:hover:bg-ink-900; }
+  .btn-bronze { @apply border-bronze-600 bg-bronze-600 text-white hover:border-bronze-700 hover:bg-bronze-700; }
+  .btn-ghost { @apply border-transparent bg-transparent hover:border-transparent hover:bg-ink-800/8; }
+  .btn-dark { @apply border-ink-700 bg-ink-800 text-ivory-100 hover:border-champagne-400/60 hover:bg-ink-700; }
+  .btn-danger { @apply border-clay-500 bg-clay-500 text-white hover:border-clay-500 hover:bg-[#8f3e30]; }
+  .icon-btn { @apply inline-grid size-9 cursor-pointer place-items-center rounded-lg border border-transparent text-ink-500 transition duration-150 hover:bg-ink-800/8 hover:text-ink-900 active:scale-95 disabled:opacity-40; }
+  .field { @apply w-full rounded-lg border border-ivory-300 bg-white px-3 py-2 text-sm text-ink-900 transition placeholder:text-ink-400 hover:border-champagne-400 focus:border-bronze-500 focus:outline-none focus:ring-2 focus:ring-champagne-300/70; }
+  .tag { @apply inline-flex items-center rounded-md bg-ivory-200 px-1.5 py-0.5 text-xs font-semibold text-ink-600; }
+  .menu-item { @apply flex w-full cursor-pointer items-center gap-2 rounded-md px-3 py-2 text-left text-sm text-ink-800 hover:bg-champagne-100 focus-visible:bg-champagne-100 disabled:cursor-not-allowed disabled:opacity-40; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
+}

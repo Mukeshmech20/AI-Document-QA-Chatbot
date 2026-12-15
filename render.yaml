@@ -1,0 +1,20 @@
+# PREPARED, NOT VERIFIED: this blueprint has never been deployed by the author.
+# WARNING: the app has no authentication. Do not deploy it on a public URL unless something
+# in front of it (VPN, identity-aware proxy, ...) controls who can reach it. See README, "Security considerations".
+services:
+  - type: web
+    name: document-qa
+    runtime: node
+    plan: starter
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    disk: { name: data, mountPath: /var/data, sizeGB: 1 }
+    envVars:
+      - { key: NODE_VERSION, value: "22.23.5" }
+      - { key: HOST, value: 0.0.0.0 }
+      - { key: TRUST_PROXY, value: "1" }
+      - { key: DATA_DIR, value: /var/data }
+      - { key: OPENAI_API_KEY, sync: false }
+      - { key: CORS_ORIGIN, sync: false }
+      # Without this the server refuses to listen on 0.0.0.0. Enter "true" ONLY after you have put access control in front of the service.
+      - { key: ALLOW_REMOTE_ACCESS, sync: false }
